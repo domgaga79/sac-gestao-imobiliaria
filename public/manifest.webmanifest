@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "SAC - Sistema Auxiliar do Corretor",
+  "short_name": "SAC",
+  "description": "Sistema auxiliar para corretores, com gestão imobiliária e regularização.",
+  "lang": "pt-BR",
+  "start_url": "./entrar",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#10263a",
+  "background_color": "#10263a",
+  "icons": [
+    {
+      "src": "sac-brand.png?v=sac-brand-20261128-1",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
