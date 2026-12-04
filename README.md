@@ -2,6 +2,14 @@
 
 SAC é o nome do sistema. Este repositório contém uma implementação inicial multitenant baseada no ASC Gestão Imobiliária, Regulariza e Legaliza. Cada imobiliária usa uma base exclusiva do SAC, compartilhada entre empresas por `tenant_id`; a instalação ASC atual e seu banco não são alterados.
 
+## Capturas de tela
+
+| Painel SAC | Vitrine pública de imóveis |
+|---|---|
+| ![Painel SAC](docs/screenshots/painel-sac.png) | ![Catálogo público SAC](docs/screenshots/catalogo-sac.png) |
+
+As capturas mostram o painel e o catálogo público com imóveis de demonstração.
+
 ## Estado desta entrega
 
 A primeira etapa técnica entrega o banco e o contexto por empresa, associação de usuários a uma ou mais empresas, seletor de empresa, escopo tenant para CRM/Regulariza/Legaliza, catálogo público por slug, caminhos privados de anexos por tenant e comandos iniciais para criar empresa e importar os dados relacionais ASC. A interface de faturamento, administração global da plataforma, convites por e-mail, personalização da marca por empresa e resolução por subdomínio ainda ficam para etapas seguintes.
