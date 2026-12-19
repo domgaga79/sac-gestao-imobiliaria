@@ -1,5 +1,7 @@
 # SAC · Gestão Imobiliária Multitenant
 
+[Arquitetura e ambiente de homologação](docs/ARQUITETURA.md)
+
 SAC é o nome do sistema. Este repositório contém uma implementação inicial multitenant baseada no ASC Gestão Imobiliária, Regulariza e Legaliza. Cada imobiliária usa uma base exclusiva do SAC, compartilhada entre empresas por `tenant_id`; a instalação ASC atual e seu banco não são alterados.
 
 ## Capturas de tela
