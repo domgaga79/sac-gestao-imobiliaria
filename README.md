@@ -12,6 +12,28 @@ SAC é o nome do sistema. Este repositório contém uma implementação inicial 
 
 As capturas mostram o painel e o catálogo público com imóveis de demonstração.
 
+### Galeria de homologação — 19/12/2026
+
+Capturas reais do navegador em banco MariaDB descartável, com imóveis, pessoas, oportunidades e processos fictícios. O SAC aparece com a empresa-piloto ASC ativa. [Execução aprovada](https://github.com/domgaga79/sac-gestao-imobiliaria/actions/runs/50489231104) · [Reproduzir capturas via GitHub Actions](https://github.com/domgaga79/sac-gestao-imobiliaria/actions/workflows/gallery.yml).
+
+| Visão geral | Imóveis |
+|---|---|
+| ![Painel e funil comercial](docs/screenshots/dashboard.jpg) | ![Carteira de imóveis](docs/screenshots/imoveis.jpg) |
+
+| CRM e oportunidades | Captações |
+|---|---|
+| ![Oportunidades](docs/screenshots/crm.jpg) | ![Captações](docs/screenshots/captacoes.jpg) |
+
+| Regulariza | Legaliza |
+|---|---|
+| ![Atendimentos de regularização](docs/screenshots/regulariza.jpg) | ![Processos Legaliza](docs/screenshots/legaliza.jpg) |
+
+**Legaliza — nove etapas do processo e documentação**
+
+![Etapas do Legaliza em um núcleo fictício](docs/screenshots/legaliza-etapas.jpg)
+
+As imagens não são capturas de uma base de produção.
+
 ## Estado desta entrega
 
 A primeira etapa técnica entrega o banco e o contexto por empresa, associação de usuários a uma ou mais empresas, seletor de empresa, escopo tenant para CRM/Regulariza/Legaliza, catálogo público por slug, caminhos privados de anexos por tenant e comandos iniciais para criar empresa e importar os dados relacionais ASC. A interface de faturamento, administração global da plataforma, convites por e-mail, personalização da marca por empresa e resolução por subdomínio ainda ficam para etapas seguintes.
