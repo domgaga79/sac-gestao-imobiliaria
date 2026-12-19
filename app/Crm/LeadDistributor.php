@@ -23,6 +23,16 @@ class LeadDistributor
         }
 
         $tenantId = app(CurrentTenant::class)->id();
+        // New tenants have no cursor rows until their first use. The composite
+        // primary key makes initialization idempotent without resetting the rotation.
+        DB::table('lead_assignment_cursors')->insertOrIgnore([
+            'tenant_id' => $tenantId,
+            'channel' => $channel,
+            'last_user_id' => null,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
         $cursor = DB::table('lead_assignment_cursors')
             ->where('tenant_id', $tenantId)
             ->where('channel', $channel)

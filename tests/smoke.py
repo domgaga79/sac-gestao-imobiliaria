@@ -196,6 +196,12 @@ if __name__ == "__main__":
             assert error.code == 404, (path, error.code)
         else:
             raise AssertionError(f"Tenant distinto acessou registro ou arquivo: {path}")
+    # A newly seeded tenant must be able to create its first lead without a pre-existing cursor.
+    own_url, own_body = post(other_admin, "/painel/opportunities", "/painel/opportunities/novo",
+                             person_id=1, property_id=1, source="Primeiro lead da outra empresa", status="new")
+    assert "Nenhum corretor ativo. Lead atribuído provisoriamente a você." in own_body
+    own_lead_id = int(own_url.rsplit("/", 1)[1])
+    assert selected_relation(get(other_admin, f"/painel/opportunities/{own_lead_id}"), "assignee_id") == 2
     try:
         post(other_admin, "/painel/opportunities", "/painel/opportunities/novo",
              person_id=1, property_id=property_id, source="Tentativa de vínculo cruzado", status="new")
