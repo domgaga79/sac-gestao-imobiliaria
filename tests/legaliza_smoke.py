@@ -7,7 +7,7 @@ import tarfile
 import urllib.error
 import urllib.request
 
-from smoke import BASE, client, get, post, save
+from smoke import BASE, client, get, post, save, set_initial_password
 
 FIXTURES = Path(__file__).resolve().parents[1] / "database" / "fixtures"
 admin = client()
@@ -105,7 +105,8 @@ versions = [f["version"] for f in result["attachments"] if f["record_id"] == req
 assert sorted(versions) == [1, 2]
 
 save(admin, "users", name="Operador isolado", email="isolado@example.test",
-     role="atendimento", active=1, password="SmokeTestLegaliza123")
+     role="atendimento", active=1)
+set_initial_password("isolado@example.test", "SmokeTestLegaliza123")
 isolated = client()
 post(isolated, "/entrar", "/entrar", email="isolado@example.test", password="SmokeTestLegaliza123")
 for path in [root, root + "/exportar/json", root + f"/documentos/{result['attachments'][0]['id']}"]:

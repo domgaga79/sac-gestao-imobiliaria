@@ -23,7 +23,9 @@ for attempt in {1..20}; do
     if curl --silent --fail "$ASC_TEST_URL/up" >/dev/null; then break; fi
     sleep 0.3
 done
-if ! (python3 tests/smoke.py && python3 tests/legaliza_smoke.py); then
+# Wait for the real one-minute login throttle between independent suites.
+# Do not disable or clear the application's rate limiter.
+if ! (python3 tests/smoke.py && sleep 61 && python3 tests/legaliza_smoke.py); then
     cat "$asc_tmp/server.log"
     exit 1
 fi
