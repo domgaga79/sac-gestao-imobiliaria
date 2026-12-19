@@ -44,8 +44,8 @@ class LeadDistributor
         if (!$nextRow) {
             return null;
         }
-        $next = new User((array) $nextRow);
-        $next->exists = true;
+        // Hydrate the database row without mass assignment dropping the primary key.
+        $next = (new User())->newFromBuilder((array) $nextRow);
         $next->setAttribute('role', $nextRow->tenant_role);
 
         DB::table('lead_assignment_cursors')->where('tenant_id', $tenantId)->where('channel', $channel)->update([
