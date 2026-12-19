@@ -625,7 +625,7 @@ class Workspace
         $path = $file->store('tenants/'.$tenantId.'/'.$module.'/'.$id, 'local');
         abort_unless($path, 500);
         try {
-            DB::transaction(function () use ($request, $module, $id, $file, $path) {
+            DB::transaction(function () use ($request, $module, $id, $file, $path, $tenantId) {
                 $record = $this->query($request, $module)->lockForUpdate()->find($id);
                 abort_unless($record, 404);
                 $this->requireRule($module !== 'cases' || $record->status !== 'done', 'file', 'Reabra o processo para anexar documentos.');
@@ -634,7 +634,7 @@ class Workspace
                 $query = $this->tenantTable('documents')->where($fk, $id);
                 $this->requireRule((clone $query)->whereNull('deleted_at')->count() < 100, 'file', 'Limite de 100 anexos por registro atingido.');
                 $version = (int) (clone $query)->where('name', $name)->max('version') + 1;
-            $this->tenantTable('documents')->insert([$fk => $id, 'tenant_id' => $tenantId, 'name' => $name, 'version' => $version,
+                $this->tenantTable('documents')->insert([$fk => $id, 'tenant_id' => $tenantId, 'name' => $name, 'version' => $version,
                     'path' => $path, 'user_id' => $request->user()->id, 'created_at' => now(), 'updated_at' => now()]);
                 $this->event($request, $module, $id, 'Arquivo anexado · versão '.$version);
             }, 3);
