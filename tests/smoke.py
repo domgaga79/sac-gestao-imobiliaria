@@ -3,6 +3,7 @@ import html
 import http.cookiejar
 import os
 import re
+import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -30,10 +31,34 @@ def save(opener, module, record=None, **fields):
     path = f"/painel/{module}"
     target = path + (f"/{record}" if record else "")
     url, body = post(opener, target, target if record else path + "/novo", **fields)
+    if module == "users" and record is None:
+        assert "Membro adicionado. Enviamos um link para definir a senha inicial." in body, (
+            url, "O convite de membro não foi confirmado"
+        )
+        return int(url.rsplit("/", 1)[1])
     assert "Registro salvo." in body or "Lead distribuído por rodízio" in body, (
         url, re.findall(r'<li>(.*?)</li>', body), body[:300]
     )
     return int(url.rsplit("/", 1)[1])
+
+
+def set_initial_password(email, password):
+    """Issue a fixture token in the isolated database and exercise the HTTP reset route."""
+    assert os.environ.get("APP_ENV") == "testing" and email.endswith("@example.test")
+    code = r'''
+require "vendor/autoload.php";
+$app = require "bootstrap/app.php";
+$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+if (!$app->environment("testing") || !str_ends_with($argv[1], "@example.test")) exit(2);
+$user = App\Models\User::where("email", $argv[1])->firstOrFail();
+echo Illuminate\Support\Facades\Password::broker()->createToken($user);
+'''
+    token = subprocess.check_output(["php", "-r", code, email], text=True).strip()
+    assert re.fullmatch(r"[a-fA-F0-9]{64}", token), "Token de teste inválido"
+    guest = client()
+    _, body = post(guest, "/senha/redefinir", "/senha/redefinir/" + token,
+                   token=token, email=email, password=password, password_confirmation=password)
+    assert "Senha redefinida. Entre com sua nova senha." in body, "Redefinição de senha falhou"
 
 
 def selected_relation(page, name):
@@ -69,9 +94,11 @@ if __name__ == "__main__":
     provisional_id = int(provisional_url.rsplit("/", 1)[1])
     assert selected_relation(get(admin, f"/painel/opportunities/{provisional_id}"), "assignee_id") == 1
     broker = save(admin, "users", name="Corretor Teste", email="corretor@example.test",
-                  role="corretor", active=1, password="SmokeTestBroker123")
+                  role="corretor", active=1)
+    set_initial_password("corretor@example.test", "SmokeTestBroker123")
     broker2 = save(admin, "users", name="Corretora Dois", email="corretora2@example.test",
-                   role="corretor", active=1, password="SmokeTestBroker456")
+                   role="corretor", active=1)
+    set_initial_password("corretora2@example.test", "SmokeTestBroker456")
     opportunity = save(admin, "opportunities", person_id=person, property_id=property_id,
                        source="Telefone", status="new", next_action="Ligar", due_on="2026-01-01")
     assert selected_relation(get(admin, f"/painel/opportunities/{opportunity}"), "assignee_id") == broker
@@ -132,7 +159,8 @@ if __name__ == "__main__":
     save(admin, "cases", case, title="Regularização Centro", person_id=person, property_id=property_id,
          procedure="regularizacao", assignee_id=1, status="done")
     client_user = save(admin, "users", name="Cliente de Teste", email="cliente@example.test",
-                       role="cliente", person_id=person, active=1, password="Cli3nte!")
+                       role="cliente", person_id=person, active=1)
+    set_initial_password("cliente@example.test", "Cli3nte!")
     client_account = client()
     post(client_account, "/entrar", "/entrar", email="cliente@example.test", password="Cli3nte!")
     client_page = get(client_account, "/cliente/procedimento")

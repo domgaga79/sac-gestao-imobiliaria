@@ -5,6 +5,8 @@ asc_tmp="$(mktemp -d)"
 asc_pid=''
 trap 'if [ -n "$asc_pid" ]; then kill "$asc_pid" 2>/dev/null || true; fi; rm -rf "$asc_tmp"' EXIT
 export APP_ENV=testing APP_DEBUG=false SESSION_SECURE_COOKIE=false
+# Do not send actual email while exercising invitation and reset flows.
+export MAIL_MAILER=array
 export ASC_PRIVATE_STORAGE="$asc_tmp/files"
 export APP_KEY="base64:$(php -r 'echo base64_encode(random_bytes(32));')"
 export ASC_TEST_URL="${ASC_TEST_URL:-http://127.0.0.1:8924}"
