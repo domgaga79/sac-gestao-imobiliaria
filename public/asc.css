@@ -501,3 +501,9 @@ button:disabled{cursor:wait;opacity:.65}
   .client-header .sac-brand-image{width:78px;height:78px}
   .client-header .account{align-items:flex-start}
 }
+
+/* BACURI-SCROLLBAR-V1 */
+@media screen {
+ html { overflow-y: scroll; }
+ @supports (scrollbar-gutter: stable) { html { overflow-y: auto; scrollbar-gutter: stable; } }
+}
