@@ -4,6 +4,8 @@
 
 SAC é o nome do sistema. Este repositório contém uma implementação inicial multitenant baseada no ASC Gestão Imobiliária, Regulariza e Legaliza. Cada imobiliária usa uma base exclusiva do SAC, compartilhada entre empresas por `tenant_id`; a instalação ASC atual e seu banco não são alterados.
 
+[Acessar o painel do SAC](https://sac.bacuridigital.com/) · O acesso exige uma conta cadastrada.
+
 ## Capturas de tela
 
 | Painel SAC | Vitrine pública de imóveis |
