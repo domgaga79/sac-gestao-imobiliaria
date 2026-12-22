@@ -117,3 +117,26 @@ A saída é `dist/SAC-Multitenant-cPanel.zip`. O pacote preserva o `.env.example
 - Não há cobrança, limites de plano, convite por e-mail, personalização visual por tenant ou host/subdomínio individual nesta etapa.
 - O importador relacional não copia anexos binários e deve ser acompanhado por migração protegida de `storage/app/private`.
 - Homologar backup/restauração, concorrência no MariaDB real, limites de upload, SMTP, SSL e recuperação de sessão antes da produção.
+
+
+<!-- BACURI-COPYRIGHT-BEGIN -->
+
+## Direitos autorais e licenciamento
+
+**Copyright (c) 2026 Bacuri Digital - Iuri Abreu Garcia.**
+
+Todos os direitos reservados sobre o codigo
+proprietario de titularidade de seus autores.
+
+O uso comercial do codigo proprietario depende
+de autorizacao expressa ou licenciamento.
+
+Consulte [Direitos autorais](COPYRIGHT.md).
+
+Licencas de terceiros e direitos anteriormente
+concedidos permanecem respeitados.
+
+**Contratacao e demonstracoes:**
+https://bacuridigital.com
+
+<!-- BACURI-COPYRIGHT-END -->
