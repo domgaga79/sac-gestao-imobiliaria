@@ -30,6 +30,7 @@
                     if ($type === 'datetime-local' && $value) $value = str_replace(' ', 'T', substr($value, 0, 16));
                     $mandatory = str_starts_with($rule, 'required');
                 @endphp
+                @if(!($module === 'cases' && $name === 'legaliza_case_id' && $row?->procedure !== 'reurb'))
                 <div @if($module === 'cases' && $name === 'legaliza_case_id') id="legaliza-link-field" @endif @class(['form-field' => true, 'wide' => $type === 'textarea'])><div class="field-label"><label for="field-{{ $module }}-{{ $name }}">{{ $label }}</label>
                     @if($help = config("asc_help.fields.$module.$name"))
                         <details class="field-help"><summary aria-label="Ajuda sobre {{ $label }}" title="Ajuda sobre {{ $label }}">?</summary><span>{{ $help }}</span></details>
@@ -39,7 +40,9 @@
                         <select id="field-{{ $module }}-{{ $name }}" name="{{ $name }}" @required($mandatory)>
                             <option value="">{{ in_array($module, ['opportunities', 'prospects'], true) && $name === 'assignee_id' ? 'Distribuir por rodízio' : 'Selecione' }}</option>
                             @foreach($options as $key => $text)
+                                @if($module !== 'cases' || $name !== 'procedure' || !in_array($key, ['reurb', 'revisar'], true) || $row?->procedure === $key)
                                 <option value="{{ $key }}" @selected($value !== null && (string) $value === (string) $key) @disabled($module === 'properties' && $name === 'published' && (string) $key === '1' && old('purpose', $row->purpose ?? null) === 'interno')>{{ $text }}</option>
+                                @endif
                             @endforeach
                             @if($name === 'status' && $value === 'converted')<option value="converted" selected>Convertida</option>@endif
                         </select>
@@ -47,7 +50,7 @@
                             <p class="form-note" id="property-publication-note" role="status" @if(old('purpose', $row->purpose ?? null) !== 'interno') hidden @endif>Cadastro interno para regularização permanece privado. Para publicar na vitrine, altere a destinação para Venda ou Locação, informe o preço e mantenha a situação como Disponível.</p>
                         @endif
                         @if($module === 'cases' && $name === 'legaliza_case_id' && $row?->legaliza_case_id && in_array(auth()->user()->role, ['admin', 'atendimento'], true) && isset($options[$row->legaliza_case_id]))
-                            <a class="field-hint" href="{{ route('legaliza.show', $row->legaliza_case_id) }}">Abrir processo correspondente no Legaliza →</a>
+                            <a class="field-hint" href="{{ route('legaliza.show', $row->legaliza_case_id) }}">Abrir núcleo correspondente no Regulariza →</a>
                         @endif
                     @elseif($type === 'textarea')
                         <textarea id="field-{{ $module }}-{{ $name }}" name="{{ $name }}" rows="4" @required($mandatory)>{{ $value }}</textarea>
@@ -59,6 +62,7 @@
                         @if($type === 'password')<button class="secondary password-toggle" type="button" data-password-target="field-{{ $module }}-{{ $name }}" aria-pressed="false">Mostrar</button></div>@endif
                     @endif
                 </div>
+                @endif
             @endforeach
             </div>
             @if($writable && !($module === 'prospects' && $row?->property_id))<button class="primary">Salvar registro</button>@endif

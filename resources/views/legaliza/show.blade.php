@@ -1,8 +1,8 @@
 @extends('layout')
-@section('title', 'Legaliza')
+@section('title', 'Regulariza')
 @section('main')
 <div class="page-head">
-    <div><span class="eyebrow">Legaliza · REURB</span><a href="{{ route('legaliza.index') }}">← Legaliza</a><h1>{{ $process->name }}</h1>
+    <div><span class="eyebrow">Regulariza · REURB-S</span><a href="{{ route('legaliza.index') }}">← Regulariza</a><h1>{{ $process->name }}</h1>
         <p>{{ $process->code }} · {{ $process->municipality }} @if($process->demo) · Dados fictícios @endif</p>
     </div>
     <span class="pill">{{ config('legaliza.phases')[$process->phase] ?? 'Concluído' }}</span>
@@ -90,11 +90,11 @@
             <h2>Imóveis e atendimentos vinculados</h2>
             @forelse($linkedCases as $linked)
                 <a class="record" href="{{ route('module.edit', ['cases', $linked->id]) }}">
-                    <strong>{{ $linked->property_title }}<small>{{ $linked->title }} · {{ config("asc.cases.2.procedure.3.{$linked->procedure}", 'REURB') }}</small></strong>
+                    <strong>{{ $linked->property_title }}<small>{{ $linked->title }} · {{ config("asc.cases.2.procedure.3.{$linked->procedure}", 'REURB-S') }}</small></strong>
                     <span class="pill {{ $linked->status }}">{{ config("asc.cases.2.status.3.{$linked->status}") }}</span>
                 </a>
             @empty
-                <p class="empty">Ainda não há atendimentos Regulariza vinculados a este núcleo. Vincule um ao cadastrar ou editar um atendimento do tipo REURB.</p>
+                <p class="empty">Ainda não há processos Legaliza vinculados a este núcleo. Vincule um ao cadastrar ou editar um processo legado REURB-S.</p>
             @endforelse
         </section>
         @if($shapes)

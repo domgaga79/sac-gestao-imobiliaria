@@ -403,7 +403,7 @@ class Workspace
                     'title' => $data['title'], 'person_id' => $data['person_id'], 'property_id' => $recordId,
                     'procedure' => 'revisar', 'legaliza_case_id' => null,
                     'assignee_id' => $request->user()->id, 'status' => 'new',
-                    'notes' => 'Atendimento aberto automaticamente pelo cadastro interno do imóvel; classifique como Regularização imobiliária ou REURB.',
+                    'notes' => 'Processo Legaliza aberto automaticamente pelo cadastro interno do imóvel; selecione o procedimento aplicável.',
                     'created_at' => $now, 'updated_at' => $now,
                 ]);
                 $this->event($request, 'cases', $autoRegularizaCaseId,
@@ -455,7 +455,7 @@ class Workspace
                 if ($request->user()->role === 'atendimento') {
                     $legaliza->where('assignee_id', $request->user()->id);
                 }
-                $this->requireRule($legaliza->exists(), 'legaliza_case_id', 'Selecione um núcleo Legaliza atribuído a você.');
+                $this->requireRule($legaliza->exists(), 'legaliza_case_id', 'Selecione um núcleo Regulariza atribuído a você.');
             }
         }
         if ($module === 'users') {
@@ -553,7 +553,7 @@ class Workspace
                 'status', 'Cadastre e conclua as pendências dos pilares aplicáveis.');
         }
         if ($module === 'cases') {
-            $this->requireRule($data['procedure'] !== 'revisar', 'procedure', 'Classifique como Regularização imobiliária ou REURB para salvar.');
+            $this->requireRule($data['procedure'] !== 'revisar', 'procedure', 'Selecione o tipo de procedimento aplicável para salvar.');
         }
         if ($module === 'tasks') {
             $case = $this->query($request, 'cases')->lockForUpdate()->find($data['case_id']);

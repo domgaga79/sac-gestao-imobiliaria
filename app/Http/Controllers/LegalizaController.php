@@ -126,6 +126,15 @@ class LegalizaController
         [, $definition] = $this->authorizeRecord($request, $case, $type);
         [$label, , $singleton, $fields] = $definition;
         $rules = ['label' => 'required|string|max:255'] + array_map(fn ($field) => $field[1], $fields);
+        $existingData = $record
+            ? json_decode((string) $this->tenantTable('legaliza_records')->where('case_id', $case)->where('type', $type)->where('id', $record)->value('data'), true)
+            : [];
+        if ($type === 'request' && ($existingData['requested_mode'] ?? null) !== 'REURB-E') {
+            $rules['requested_mode'] = ['required', Rule::in(['REURB-S'])];
+        }
+        if ($type === 'classification' && ($existingData['modality'] ?? null) !== 'REURB-E') {
+            $rules['modality'] = ['required', Rule::in(['REURB-S', 'REURB-E', 'Pendente'])];
+        }
         $data = $request->validate($rules, [], array_map(fn ($field) => $field[0], $fields));
         $title = $data['label'];
         unset($data['label']);
@@ -177,7 +186,7 @@ class LegalizaController
             }
             $this->event($request, $case, $label.($record ? ' atualizado' : ' registrado'));
         }, 3);
-        return redirect()->route('legaliza.show', $case)->with('message', 'Registro Legaliza salvo.');
+        return redirect()->route('legaliza.show', $case)->with('message', 'Registro Regulariza salvo.');
     }
 
     public function advance(Request $request, int $case)

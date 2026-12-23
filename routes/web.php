@@ -100,7 +100,7 @@ Route::middleware(['auth', 'tenant.context'])->group(function () {
     Route::post('/arquivos/{id}/remover', [Workspace::class, 'deleteDocument'])->whereNumber('id')->name('document.delete');
 });
 
-Route::middleware(['auth', 'tenant.context', 'legaliza.access'])->prefix('legaliza')->name('legaliza.')->group(function () {
+Route::middleware(['auth', 'tenant.context', 'legaliza.access'])->prefix('regulariza')->name('legaliza.')->group(function () {
     Route::get('/', [LegalizaController::class, 'index'])->name('index');
     Route::post('/', [LegalizaController::class, 'create'])->name('create');
     Route::get('/{case}', [LegalizaController::class, 'show'])->whereNumber('case')->name('show');
@@ -118,3 +118,16 @@ Route::middleware(['auth', 'tenant.context', 'legaliza.access'])->prefix('legali
     Route::get('/{case}/exportar/{format}', [LegalizaController::class, 'export'])
         ->whereNumber('case')->whereIn('format', ['json', 'geojson', 'minuta-crf', 'minutas-notificacao', 'tar'])->name('export');
 });
+
+
+// Compatibilidade com links antigos do fluxo de núcleos REURB.
+Route::get('/legaliza', fn () => redirect('/regulariza', 301));
+Route::get('/legaliza/{path}', fn (string $path) => redirect('/regulariza/'.$path, 301))->where('path', '.*');
+
+
+// Acesso publico exclusivo ao ambiente demonstrativo.
+Route::post(
+    '/demonstracao',
+    \App\Http\Controllers\DemoLoginController::class
+)->middleware(['guest', 'throttle:10,1'])
+  ->name('demo.login');

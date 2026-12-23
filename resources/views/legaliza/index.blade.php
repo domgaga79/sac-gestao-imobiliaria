@@ -1,8 +1,8 @@
 @extends('layout')
-@section('title', 'Legaliza')
+@section('title', 'Regulariza')
 @section('main')
 <div class="page-head">
-    <div><span class="eyebrow">Legaliza · REURB</span><h1>Legaliza</h1><p>REURB — processos de regularização fundiária urbana por núcleo.</p></div>
+    <div><span class="eyebrow">Regulariza · REURB-S</span><h1>Regulariza</h1><p>Processos por núcleo para REURB-S de Governo e terceiro setor. A classificação formal segue o ato oficial do município.</p></div>
 </div>
 <div class="split">
     <section class="panel">

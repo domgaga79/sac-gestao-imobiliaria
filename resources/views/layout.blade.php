@@ -55,9 +55,9 @@
             <div class="nav-group">
                 <div class="nav-label">Regularização</div>
                 @if(in_array(auth()->user()->role, ['admin', 'atendimento'], true))
-                    <a @if(request()->routeIs('legaliza.*')) aria-current="page" @endif href="{{ route('legaliza.index') }}"><span aria-hidden="true">▤</span> Legaliza <small>REURB</small></a>
+                    <a @if(request()->routeIs('legaliza.*')) aria-current="page" @endif href="{{ route('legaliza.index') }}"><span aria-hidden="true">▤</span> Regulariza <small>REURB-S</small></a>
                 @endif
-                <a @if(request()->route('module') === 'cases') aria-current="page" @endif href="{{ route('module.index', 'cases') }}"><span aria-hidden="true">▣</span> Regulariza</a>
+                <a @if(request()->route('module') === 'cases') aria-current="page" @endif href="{{ route('module.index', 'cases') }}"><span aria-hidden="true">▣</span> Legaliza</a>
             </div>
             <div class="nav-group">
                 <div class="nav-label">Carteira</div>
@@ -241,5 +241,6 @@ if ('serviceWorker' in navigator) {
     });
 }
 </script>
+@include('partials.demo-popup')
 </body>
 </html>

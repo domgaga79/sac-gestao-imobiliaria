@@ -22,25 +22,25 @@
         @endforeach
     </section>
     <section class="panel">
-        <h2>Regulariza · atendimentos por imóvel</h2>
+        <h2>Legaliza · imóveis particulares</h2>
         @forelse($recent as $case)
             <a class="record" href="{{ route('module.edit', ['cases', $case->id]) }}"><strong>{{ $case->title }} <small>{{ $case->property_title ? $case->property_title.' · ' : '' }}{{ config("asc.cases.2.procedure.3.{$case->procedure}", 'Aguardando classificação') }}</small></strong><span class="pill {{ $case->status }}">{{ config("asc.cases.2.status.3.{$case->status}") }}</span></a>
         @empty
-            <p class="empty">Nenhum atendimento cadastrado no Regulariza.</p>
+            <p class="empty">Nenhum processo individual cadastrado no Legaliza.</p>
         @endforelse
-        <a class="secondary" href="{{ route('module.index', 'cases') }}">Abrir Regulariza</a>
+        <a class="secondary" href="{{ route('module.index', 'cases') }}">Abrir Legaliza</a>
         @if(in_array(auth()->user()->role, ['admin', 'atendimento'], true))
             <hr class="section-divider">
-            <h2>Legaliza · núcleos REURB</h2>
+            <h2>Regulariza · núcleos REURB-S</h2>
             @forelse($recentLegaliza as $process)
                 <a class="record" href="{{ route('legaliza.show', $process->id) }}">
                     <strong>{{ $process->code }} · {{ $process->name }}<small>{{ $process->municipality }}</small></strong>
                     <span class="pill">{{ config('legaliza.phases')[$process->phase] ?? 'Concluído' }}</span>
                 </a>
             @empty
-                <p class="empty">Nenhum núcleo REURB cadastrado no Legaliza.</p>
+                <p class="empty">Nenhum núcleo REURB-S cadastrado no Regulariza.</p>
             @endforelse
-            <a class="secondary" href="{{ route('legaliza.index') }}">Abrir Legaliza</a>
+            <a class="secondary" href="{{ route('legaliza.index') }}">Abrir Regulariza</a>
         @endif
     </section>
 </div>

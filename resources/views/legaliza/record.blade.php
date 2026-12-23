@@ -1,7 +1,7 @@
 @extends('layout')
-@section('title', 'Legaliza')
+@section('title', 'Regulariza')
 @section('main')
-<div class="page-head"><div><span class="eyebrow">Legaliza · REURB</span><a href="{{ route('legaliza.show', $process->id) }}">← {{ $process->code }}</a><h1>{{ $definition[0] }}</h1></div></div>
+<div class="page-head"><div><span class="eyebrow">Regulariza · REURB-S</span><a href="{{ route('legaliza.show', $process->id) }}">← {{ $process->code }}</a><h1>{{ $definition[0] }}</h1></div></div>
 <section class="panel">
 <details class="form-guide">
     <summary><span aria-hidden="true">ⓘ</span> Guia deste registro</summary>
@@ -31,7 +31,9 @@
         @elseif(str_contains($rule, '|in:'))
             <select id="legaliza-{{ $field }}" name="{{ $field }}" @required($required)><option value="">Selecione</option>
                 @foreach(explode(',', str($rule)->after('|in:')->toString()) as $option)
-                    <option @selected($option === $value)>{{ $option }}</option>
+                    @if(!($type === 'request' && $field === 'requested_mode' && $option === 'REURB-E' && ($entry?->data['requested_mode'] ?? null) !== 'REURB-E'))
+                        <option @selected($option === $value)>{{ $option }}</option>
+                    @endif
                 @endforeach
             </select>
         @elseif($field === 'geometry' || str_contains($rule, 'max:8000'))

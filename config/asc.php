@@ -71,14 +71,23 @@ return [
         'next_action' => ['Próxima ação', 'text', 'nullable|string|max:255'],
         'notes' => $notes,
     ]],
-    'cases' => ['Regulariza', 'title', [
+    'cases' => ['Legaliza', 'title', [
         'title' => $title,
         'person_id' => $reference($people),
         'property_id' => $reference($property),
-        'procedure' => ['Tipo de procedimento', 'select', 'required|in:regularizacao,reurb,revisar', [
-            'regularizacao' => 'Regularização imobiliária', 'reurb' => 'REURB', 'revisar' => 'Revisar classificação',
+        'procedure' => ['Tipo de procedimento', 'select', 'required|in:regularizacao,reurb_e,posse_cartorio,municipal,edificacoes,retificacao,remembramento,desmembramento,reurb,revisar', [
+            'regularizacao' => 'Regularização individual — imóvel particular residencial ou comercial',
+            'reurb_e' => 'REURB-E — imóvel particular de uma unidade',
+            'posse_cartorio' => 'Legaliza posse no Cartório',
+            'municipal' => 'Legaliza no Município',
+            'edificacoes' => 'Legaliza edificações',
+            'retificacao' => 'Retificação',
+            'remembramento' => 'Remembramento',
+            'desmembramento' => 'Desmembramento',
+            'reurb' => 'REURB-S (registro anterior; consultar núcleo no Regulariza)',
+            'revisar' => 'Aguardando enquadramento',
         ]],
-        'legaliza_case_id' => ['Núcleo REURB vinculado (Legaliza)', 'relation', 'nullable|integer|exists:legaliza_cases,id', 'legaliza_cases'],
+        'legaliza_case_id' => ['Núcleo REURB-S relacionado (Regulariza)', 'relation', 'nullable|integer|exists:legaliza_cases,id', 'legaliza_cases'],
         'assignee_id' => $reference($assignee),
         'status' => $status(['new' => 'Triagem', 'working' => 'Em andamento', 'waiting' => 'Aguardando retorno',
             'done' => 'Concluído']),

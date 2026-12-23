@@ -2,7 +2,7 @@
 @section('title', $title)
 @section('main')
 <div class="page-head">
-    <div><div class="eyebrow">Painel SAC</div><h1>{{ $title }}</h1><p>{{ $rows->total() }} {{ $rows->total() === 1 ? 'registro encontrado' : 'registros encontrados' }}</p></div>
+    <div><div class="eyebrow">{{ $module === 'cases' ? 'Legaliza · imóvel particular' : 'Painel SAC' }}</div><h1>{{ $title }}</h1><p>{{ $rows->total() }} {{ $rows->total() === 1 ? 'registro encontrado' : 'registros encontrados' }}</p></div>
     @if($writable)<a class="primary" href="{{ route('module.new', [$module, ...($parent && request($parent) ? [$parent => request($parent)] : [])]) }}">Novo registro</a>@endif
 </div>
 <section class="panel">
